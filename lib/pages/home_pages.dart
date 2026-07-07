@@ -63,44 +63,92 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.indigo,
+        backgroundColor: const Color(0xFF0B1120),
+        elevation: 0,
         title: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.key_outlined, color: Colors.white),
-            SizedBox(width: 5),
-            Text(
-              "QAYDX",
-              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF6366F1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.shield_outlined,
+                color: Colors.white,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              "QaydX",
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ],
         ),
         actions: [
-          IconButton(
-            onPressed: () async {
-              final AccountModel? newAccount = await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AddPage()),
-              );
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            child: Material(
+              color: const Color(0xFF1A2235),
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () {
+                  // Premium sahifasi keyin qilinadi
+                },
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(
+                    Icons.workspace_premium_rounded,
+                    color: Colors.amber,
+                  ),
+                ),
+              ),
+            ),
+          ),
 
-              if (newAccount != null) {
-                await accountBox.add(newAccount);
-
-                setState(() {
-                  accounts = accountBox.values.toList();
-
-                  passwordVisible = List.generate(
-                    accounts.length,
-                        (_) => false,
+          Container(
+            margin: const EdgeInsets.only(right: 16),
+            child: Material(
+              color: const Color(0xFF6366F1),
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () async {
+                  final AccountModel? newAccount = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AddPage(),
+                    ),
                   );
-                });
-              }
-            },
-            icon: const Icon(
-              Icons.add_box_outlined,
-              color: Colors.white,
-              size: 30,
+
+                  if (newAccount != null) {
+                    await accountBox.add(newAccount);
+
+                    setState(() {
+                      accounts = accountBox.values.toList();
+
+                      passwordVisible = List.generate(
+                        accounts.length,
+                            (_) => false,
+                      );
+                    });
+                  }
+                },
+                child: const Padding(
+                  padding: EdgeInsets.all(10),
+                  child: Icon(
+                    Icons.add,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                ),
+              ),
             ),
           ),
         ],
